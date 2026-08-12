@@ -6,12 +6,31 @@ function Home(){
   const navigate= useNavigate();
   return(
     <>
-      <NavBar/>
-      <div className="w-full px-8 py-4 flex flex-col items-center justify-between bg-white ">                      
-         <p className=" text-cyan-500 p-8 rounded-xl relative left- mt-20 shadow-lg w-80 max-w-md mb-5 text-shadow-blue-400 items-center">"The ultimate inventory partner built for small and medium-sized shops. Our smart tracker gives you total control over your stock in real time, from automated quantity counts to instant alerts for expiring items. Stop letting profits slip away—easily identify slow-moving products to optimize your shelves, eliminate dead stock, and make data-driven decisions that grow your business."</p>   
-         <h2>Let's get started </h2> 
-         <button onClick={()=> navigate("/signup")} >Continue</button>  
-         </div>
+      <NavBar/>                     
+      <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6">
+      <p className="max-w-2xl text-lg md:text-xl leading-relaxed text-cyan-600 bg-white p-8 rounded-2xl shadow-lg">
+      "The ultimate inventory partner built for small and medium-sized shops.
+      Our smart tracker gives you total control over your stock in real time,
+      from automated quantity counts to instant alerts for expiring items.
+      Stop letting profits slip away—easily identify slow-moving products to
+      optimize your shelves, eliminate dead stock, and make data-driven
+      decisions that grow your business."
+      </p>
+
+    <h2 className="mt-8 text-4xl font-bold text-gray-800">
+    Let's get started
+    </h2>
+
+  <button
+    onClick={() => navigate("/signup")}
+    className="mt-5 px-8 py-3 bg-indigo-600 text-white font-semibold rounded-lg shadow-md hover:bg-indigo-700 hover:shadow-lg transition-all duration-200 "
+  >
+    Continue
+  </button>
+
+</div>
+
+
     </>
   );
 
