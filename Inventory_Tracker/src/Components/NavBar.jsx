@@ -21,26 +21,27 @@ function NavBar(){
 
 
   <nav className="flex items-center gap-8">
-    <Link
-      to="/signup"
-      className="text-gray-700 font-medium hover:text-indigo-600 transition-colors duration-200"
-    >
-      Sign Up
-    </Link>
+          <div class="flex flex-col sm:flex-row gap-4 w-full max-w-xl">
+            <div class="flex items-center gap-2">
 
-    <Link
-      to="/signin"
-      className="text-gray-700 font-medium hover:text-indigo-600 transition-colors duration-200"
-    >
-      Sign In
-    </Link>
+            <button 
+              onClick={() => Navigate("/signIn")} 
+              className="px-3 py-1.5 bg-orange-600 hover:bg-orange-700 text-white font-medium text-xs rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-orange-500 transition-colors duration-200"
+            > Sign In </button> 
 
-    <Link
-      to="/features"
-      className="text-gray-700 font-medium hover:text-indigo-600 transition-colors duration-200"
-    >
-      Features
-    </Link>
+            <button 
+              onClick={() => Navigate("/signup")} 
+              className="px-3 py-1.5 bg-transparent border border-gray-300 hover:border-gray-400 text-gray-700 font-medium text-xs rounded-md shadow-sm focus:outline-none focus:ring-1 focus:ring-gray-400 transition-colors duration-200"
+            >Sign Up </button> 
+
+            <button 
+                onClick={() => Navigate("/features")} 
+                className="px-3 py-1.5 bg-white border border-gray-300 text-[#007A33] font-medium text-sm rounded-none shadow-sm hover:bg-gray-50 transition-colors duration-200"
+              >Features </button>
+</div>
+
+</div>
+
   </nav>
 
 </div>
