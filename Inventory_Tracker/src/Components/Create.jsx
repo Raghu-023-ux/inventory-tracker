@@ -17,6 +17,7 @@ function Create(){
   const handleSubmit = (event)=>{
     event.preventDefault();
     const formItem ={
+      id: crypto.randomUUID(),
       Date,
       quantity,
       itemName,

@@ -3,6 +3,7 @@ import { UserContext } from "./context/userContext";
 import { useNavigate } from "react-router-dom"; 
 import { Link } from "react-router-dom"; 
 
+
 function Welcome() { 
   const { user } = useContext(UserContext); 
   const navigate = useNavigate(); 
@@ -22,7 +23,7 @@ function Welcome() {
         
         <div className="bg-white p-8 rounded-xl shadow-lg flex-1 w-full"> 
           <h1 className="font-bold text-3xl text-center mb-6 text-gray-800">
-            Welcome, {user.userName}
+            Welcome , {user.userName}
           </h1> 
           
           <div className="space-y-3 text-base bg-gray-50 p-4 rounded-lg border border-gray-200"> 
