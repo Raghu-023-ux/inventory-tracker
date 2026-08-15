@@ -3,6 +3,7 @@ import { ItemContext } from "./context/itemContext";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import NavBar from "./NavBar";
+import ItemData from "./ItemData";
 
 function View() {
   const { items } = useContext(ItemContext);
@@ -21,39 +22,41 @@ function View() {
     );
   }
 
-  return (
-    <div className="min-h-screen bg-gray-100 p-6">
-      <NavBar />
-      <div className="max-w-2xl mx-auto mt-8 bg-white p-6 rounded-xl shadow-lg">
-        <h1 className="font-bold text-3xl text-center mb-6">Item List</h1>
-        
-        <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-2">
-          {items.map((singleItem, index) => (
-            <div 
-              key={index} 
-              className="p-4 border border-gray-200 rounded-lg shadow-sm bg-gray-50 flex flex-col space-y-1 text-base md:text-lg"
-            >
-              <div className="flex justify-between items-center border-b pb-2 mb-2">
-                <span className="font-bold text-blue-600">Item #{index + 1}</span>
-                <span className="text-sm text-gray-500">Date: {singleItem.Date || singleItem.date}</span>
-              </div>
-              <p><strong>Name:</strong> {singleItem.itemName}</p>
-              <p><strong>Price:</strong> ₹{singleItem.price}</p>
-              <p><strong>Quantity:</strong> {singleItem.quantity}</p>
-              {singleItem.expiry && <p><strong>Expiry:</strong> {singleItem.expiry}</p>}
-            </div>
-            
-          ))}
-        </div>
-          <button 
-            onClick={() => navigate("/create")} 
-            className="w-full py-3 bg-green-600 text-white font-medium text-sm rounded-lg shadow-md hover:bg-green-700 transition-colors duration-200"
-          > 
-            Add more items
-          </button>
+return (
+  <>
+    <NavBar />
+    <div className="p-8 bg-gray-100 min-h-screen">
+      <div className="max-w-6xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+        <table className="w-full text-left border-collapse">
+          <thead>
+            <tr className="bg-gray-800 text-white">
+              <th className="py-3 px-4 font-semibold text-sm">ID</th> 
+              <th className="py-3 px-4 font-semibold text-sm">Date</th>
+              <th className="py-3 px-4 font-semibold text-sm">Item Name</th>
+              <th className="py-3 px-4 font-semibold text-sm">Price</th>
+              <th className="py-3 px-4 font-semibold text-sm">Expiry Date</th>
+              <th className="py-3 px-4 font-semibold text-sm">Quantity</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-200">
+            <ItemData items={items} />
+          </tbody>
+        </table>
+      </div>
+
+      <div className="max-w-6xl mx-auto flex justify-start">
+        <button 
+          onClick={() => navigate("/create")} 
+          className="px-6 py-3 mt-8 bg-green-600 text-white font-medium text-sm rounded-lg shadow-md hover:bg-green-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+        > 
+          Add more items
+        </button>
       </div>
     </div>
-  );
+  </>
+);
+
+
 }
 
 export default View;
