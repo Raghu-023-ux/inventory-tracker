@@ -14,7 +14,7 @@ function Create(){
   const[expiry,setExpiry] = useState("")
   const[quantity,setQuantity] = useState("")
 
-  const handleSubmit = (event)=>{
+  const handleSubmit = async (event)=>{
     event.preventDefault();
     const formItem ={
       id: crypto.randomUUID(),
@@ -25,6 +25,9 @@ function Create(){
       expiry
     }
     setItems((prevItems) => [...prevItems, formItem]);
+    const response = await fetch('http://localhost:5000/create',{method:'POST',headers:{'Content-Type' : 'application/json'},
+    body : JSON.stringify(formItem)});
+    
     console.log(formItem)
 
     setDate("");

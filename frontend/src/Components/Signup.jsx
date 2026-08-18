@@ -17,7 +17,7 @@ const [password,setPassword] = useState('')
 const [check,setCheck] =useState('')
 
 
-  const handleSubmit = (event)=>{
+  const handleSubmit = async (event)=>{
     event.preventDefault();
     const formData ={
       userName,
@@ -25,6 +25,11 @@ const [check,setCheck] =useState('')
       password,
       check
     }
+    const response = await fetch('http://localhost:5000/signup' ,{method:"POST",headers: {
+      "Content-Type": "application/json"},
+      body : JSON.stringify(formData)})
+    
+    const data = await response.json();
     setUser(formData);
     console.log(formData);
 
