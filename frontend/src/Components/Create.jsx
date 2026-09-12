@@ -24,11 +24,28 @@ function Create(){
       price,
       expiry
     }
-    setItems((prevItems) => [...prevItems, formItem]);
-    const response = await fetch('http://localhost:5000/create',{method:'POST',headers:{'Content-Type' : 'application/json'},
-    body : JSON.stringify(formItem)});
+    try{
+
+    const token = localStorage.getItem("token");
+    const response = await fetch('http://localhost:5000/create',{
+      method:'POST',
+      headers:
+      {'Content-Type' : 'application/json',
+      "Authorization": `Bearer ${token}`
+    },
+    body : JSON.stringify(formItem)
+  });
+
+    const list_data = await response.json();
+
+      if (!response.ok) {
+        console.log(list_data);
+        return;
+      }
+
+    setItems((prevItems) => [...prevItems, list_data]);
     
-    console.log(formItem)
+    console.log(list_data)
 
     setDate("");
     setItemName("");
@@ -39,7 +56,11 @@ function Create(){
     
     alert("Item added successfully! You can add another one.");
     navigate('/view');
+  }catch(error){
+    console.error("Failed to create listing:", error);
   };
+    }
+
 
   return(
     <>

@@ -1,27 +1,41 @@
-import React, { useContext } from "react"; 
-import { ItemContext } from "./context/itemContext"; 
+import { useState, useEffect } from "react"; 
 import { useNavigate } from "react-router-dom";
-import { Link } from "react-router-dom";
 import NavBar from "./NavBar";
 import ItemData from "./ItemData";
 
 function View() {
-  const { items } = useContext(ItemContext);
+  
   const navigate = useNavigate();
+  const [items, setItems] = useState([]);
+  useEffect(() => {
+      const fetchData = async () =>{
+        const token = localStorage.getItem("token");
+        if (!token) {
+          console.log('no token in view'),
+        setItems([]);
+        return; 
+      }
+      try{ 
+      const data = await fetch("http://localhost:5000/view",{
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+      }})
+      const info = await data.json();
+      if (data.ok && Array.isArray(info)) {
+        setItems(info);
+      } else {
+      console.error("Error response:", info);
+      setItems([]);
+      }
 
-  if (!items || items.length === 0) {
-    return (
-      <div className="p-8 text-center min-h-screen flex flex-col items-center justify-center bg-gray-100">
-        <div className="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
-          <h1 className="text-2xl font-bold mb-4">No Items added yet!</h1>
-          <Link to="/create" className="text-blue-500 hover:underline font-medium">
-            Create the list of Items
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
+       }catch(err){
+        console.error(`error : `,err);
+       }
+      }
+      fetchData();
+    },[]);
 return (
   <>
     <NavBar />

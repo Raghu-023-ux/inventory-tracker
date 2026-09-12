@@ -1,21 +1,27 @@
-function ItemData({ items }) {
+function ItemData({ items = [] }) {
+  if(!Array.isArray(items)){
+    return null;
+  }
   return (
     <>
-      {items.map((curItem) => {
-        const {id, Date: itemDate, itemName, price, expiry, quantity } = curItem;
+      {items.map((curItem, index) => {
+        const {_id, Date: itemDate, itemName, price, expiry, quantity } = curItem;
+        
+        const formattedDate = itemDate ? new Date(itemDate).toLocaleDateString('en-US', { timeZone: 'UTC' }) : '';
+        const formattedExpiry = expiry ? new Date(expiry).toLocaleDateString('en-US', { timeZone: 'UTC' }) : '';
         
         return (
-          <tr key={id} className="hover:bg-gray-50">
+          <tr key={_id || index} className="hover:bg-gray-50">
             <td className="py-3 px-4 text-xs font-mono text-gray-500">
-              {id.slice(0, 5)}...
+              {_id ? String(_id).slice(0, 5): "N/A"}...
             </td> 
             <td className="py-3 px-4 text-sm text-gray-700">
-              {itemDate instanceof Date ? itemDate.toLocaleDateString() : itemDate}
+              {formattedDate}
             </td>
             <td className="py-3 px-4 text-sm text-gray-700">{itemName}</td>
             <td className="py-3 px-4 text-sm text-gray-700">{price}</td>
             <td className="py-3 px-4 text-sm text-gray-700">
-              {typeof expiry === 'object' && expiry instanceof Date ? expiry.toLocaleDateString() : expiry}
+              {formattedExpiry}
             </td>
             <td className="py-3 px-4 text-sm text-gray-700">{quantity}</td>
           </tr>

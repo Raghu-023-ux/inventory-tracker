@@ -2,7 +2,6 @@ import React,{useState} from "react";
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
 import { UserContext } from "./context/userContext";
-import Welcome from "./Welcome";
 import { useContext } from "react";
 import NavBar from "./NavBar";
 
@@ -29,9 +28,9 @@ const [check,setCheck] =useState('')
       "Content-Type": "application/json"},
       body : JSON.stringify(formData)})
     
-    const data = await response.json();
-    setUser(formData);
-    console.log(formData);
+    const data_user = await response.json();
+    setUser(data_user.user);
+    console.log();
 
     navigate('/welcome');
   }
