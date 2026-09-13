@@ -34,7 +34,7 @@ function SignIn(){
       localStorage.setItem("token", data.token);
       console.log(localStorage.getItem("token"));
 
-      navigate("/view");
+      navigate("/welcome");
 
     } catch (error) {
       console.log("Signin request failed:", error);

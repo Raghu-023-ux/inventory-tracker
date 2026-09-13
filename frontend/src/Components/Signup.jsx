@@ -32,7 +32,7 @@ const [check,setCheck] =useState('')
     setUser(data_user.user);
     console.log();
 
-    navigate('/welcome');
+    navigate('/signIn');
   }
 
 

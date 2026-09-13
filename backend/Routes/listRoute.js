@@ -13,6 +13,9 @@ router.post(
 router.post('/delete',
   authMiddleware,
   listController.deleteListing)
+router.post('/purchase',
+  authMiddleware,
+  listController.purchaseListing)
 router.post('/update',
   authMiddleware,
   listController.updateListing)

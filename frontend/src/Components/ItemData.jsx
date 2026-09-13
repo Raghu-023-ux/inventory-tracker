@@ -1,6 +1,5 @@
-import Update from "./Update";
 import { useNavigate } from "react-router-dom";
-function ItemData({ items = [], onItemDeleted }) {
+function ItemData({ items = [], onItemDeleted ,onItemPurchased}) {
   const navigate = useNavigate();
   if(!Array.isArray(items)){
     return null;
@@ -10,6 +9,35 @@ function ItemData({ items = [], onItemDeleted }) {
     event.preventDefault();
     if (!id) return;
     navigate(`/update/${id}`);
+  }
+
+  const PurchaseOnClick= async (event,id)=>{
+    event.preventDefault();
+    if (!id) return;
+    const requestBody = JSON.stringify({ id });
+
+    try{
+      const token = localStorage.getItem("token");
+      const response = await fetch('http://localhost:5000/purchase',{
+      method:'POST',
+      headers:
+      {'Content-Type' : 'application/json',
+      "Authorization": `Bearer ${token}`},
+      body: requestBody
+    })
+    const data = await response.json();
+      if (!response.ok) {
+        alert(data.message);
+        return;
+      }
+      if (onItemPurchased) {
+        onItemPurchased(id);
+      }
+  }
+    catch(error){
+      console.log('error while purchasing',error)
+    }
+    
   }
 
 
@@ -74,6 +102,15 @@ function ItemData({ items = [], onItemDeleted }) {
                 onClick={(event)=>UpdateOnClick(event,_id)}
                 className="px-4 py-1.5 text-xs font-semibold text-green-600 bg-red-50 hover:bg-red-100 hover:text-green-700 border border-red-200 rounded-md transition-all duration-150 shadow-sm"
               >Update</button>
+                <button 
+                  onClick={(event)=>PurchaseOnClick(event,_id)}
+                  disabled={quantity <= 0}
+                  className={`px-4 py-1.5 text-xs font-semibold rounded-md transition-all duration-150 shadow-sm ${
+                    quantity <= 0 
+                      ? "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed" 
+                      : "text-blue-600 bg-red-50 hover:bg-red-100 hover:text-blue-700 border border-red-200"
+                  }`}
+                >{quantity <= 0 ? "Out of Stock" : "Purchase"}</button>
             </td>
           </tr>
         );

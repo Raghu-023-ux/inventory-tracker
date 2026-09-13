@@ -47,7 +47,7 @@ return (
               <th className="py-3 px-4 font-semibold text-sm">ID</th> 
               <th className="py-3 px-4 font-semibold text-sm">Date</th>
               <th className="py-3 px-4 font-semibold text-sm">Item Name</th>
-              <th className="py-3 px-4 font-semibold text-sm">Price</th>
+              <th className="py-3 px-4 font-semibold text-sm">Price Per Item(₹)</th>
               <th className="py-3 px-4 font-semibold text-sm">Expiry Date</th>
               <th className="py-3 px-4 font-semibold text-sm">Quantity</th>
               <th className="py-4 px-6 font-semibold text-sm text-center">Functions</th>
@@ -57,7 +57,7 @@ return (
             <ItemData 
               items={items} 
               onItemDeleted={(deletedId) => setItems((prev) => prev.filter((item) => item._id !== deletedId))} 
-              onItemUpdated={(updatedId) => setItems((prev)=> prev.filter((item) => item._id !== updatedId))}
+              onItemPurchased={(purchasedId) => setItems((prev) => prev.map((item) => item._id === purchasedId ? { ...item, quantity: item.quantity - 1 } : item))}
             />
           </tbody>
         </table>
