@@ -50,10 +50,15 @@ return (
               <th className="py-3 px-4 font-semibold text-sm">Price</th>
               <th className="py-3 px-4 font-semibold text-sm">Expiry Date</th>
               <th className="py-3 px-4 font-semibold text-sm">Quantity</th>
+              <th className="py-4 px-6 font-semibold text-sm text-center">Functions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200">
-            <ItemData items={items} />
+            <ItemData 
+              items={items} 
+              onItemDeleted={(deletedId) => setItems((prev) => prev.filter((item) => item._id !== deletedId))} 
+              onItemUpdated={(updatedId) => setItems((prev)=> prev.filter((item) => item._id !== updatedId))}
+            />
           </tbody>
         </table>
       </div>

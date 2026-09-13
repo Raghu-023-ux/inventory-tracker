@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import ItemData from './Components/ItemData';
 import Create from './Components/Create';
 import View from './Components/View';
-import { useContext } from 'react';
 import { UserContext } from './Components/context/userContext';
 import { ItemContext } from './Components/context/itemContext';
 import Signup from './Components/Signup'
@@ -10,7 +8,8 @@ import SignIn from './Components/SignIn';
 import NavBar from './Components/NavBar';
 import Home from './Components/Home';
 import Welcome from './Components/Welcome';
-import { BrowserRouter, Routes, Route ,Navigate, Router, } from "react-router-dom";
+import { BrowserRouter, Routes, Route ,Navigate, Router, useParams, } from "react-router-dom";
+import Update from './Components/Update';
 function App() {
   const [submittedData,setSubmittedData]= useState(null)
   const [fullDetails,setFullDetails] = useState([])
@@ -30,6 +29,7 @@ function App() {
           <Route path="/welcome" element={<Welcome />} />
           <Route path="/create" element={<Create />} />
           <Route path="/view" element={<View />} />
+          <Route path="/update/:id" element={<Update/>} />
         </Routes>
       </BrowserRouter>
     </ItemContext.Provider>

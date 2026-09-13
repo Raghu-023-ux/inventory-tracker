@@ -1,6 +1,5 @@
 import React from "react";
 import { Link,useNavigate } from "react-router-dom";
-import Home from "./Home";
 function NavBar(){
   const Navigate=useNavigate();
   return(

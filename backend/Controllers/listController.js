@@ -51,6 +51,80 @@ const createListing = async (req, res) => {
 };
 
 
+const deleteListing = async (req,res)=>{
+  try{
+    const id = req.body.id;
+    console.log(id)
+
+    const listing = await Listing.findById(id);
+    if (!listing) {
+      return res.status(404).json({
+        message: "Listing not found"
+      });
+    }
+    if (listing.email !== req.user.email) {
+      return res.status(403).json({
+        message: "You cannot delete this listing"
+      });
+    }
+
+    await Listing.findByIdAndDelete(id);
+      res.status(200).json({
+      message: "Listing deleted successfully"
+    });
+
+  }catch(error){
+      res.status(500).json({
+      message: "Failed to delete listing",
+      error: error.message
+    });
+  }
+}
+
+const updateListing = async (req,res)=>{
+  try{
+    const id = req.body.id;
+    const listing = await Listing.findById(id);
+
+    if (!listing) {
+      return res.status(404).json({
+        message: "Listing not found"
+      });
+    }
+
+    if (listing.email !== req.user.email) {
+      return res.status(403).json({
+        message: "You cannot update this listing"
+      });
+    }
+    const updatedListing = await Listing.findByIdAndUpdate(
+      id,
+      req.body,
+      {
+        new: true,
+        runValidators: true
+      }
+    );
+    res.status(200).json(updatedListing)
+  }
+  catch(error){
+        if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: "Invalid listing data",
+        error: error.message
+      });
+    }
+
+    res.status(500).json({
+      message: "Failed to update listing",
+      error: error.message
+    });
+  }
+}
+
+
 module.exports = {getListing,
-  createListing
+  createListing,
+  deleteListing,
+  updateListing
 };

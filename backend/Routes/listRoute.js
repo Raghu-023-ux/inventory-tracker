@@ -10,6 +10,12 @@ router.post(
   '/create',
   authMiddleware, 
   listController.createListing)
+router.post('/delete',
+  authMiddleware,
+  listController.deleteListing)
+router.post('/update',
+  authMiddleware,
+  listController.updateListing)
 
 
 module.exports = router;

@@ -16,8 +16,7 @@ function Create(){
 
   const handleSubmit = async (event)=>{
     event.preventDefault();
-    const formItem ={
-      id: crypto.randomUUID(),
+    const formItem ={ 
       Date,
       quantity,
       itemName,
@@ -25,7 +24,6 @@ function Create(){
       expiry
     }
     try{
-
     const token = localStorage.getItem("token");
     const response = await fetch('http://localhost:5000/create',{
       method:'POST',
